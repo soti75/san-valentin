@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentín - Te Amo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="valentine-container">
+        <!-- Corazones flotantes de fondo -->
+        <div class="hearts-background">
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+        </div>
+
+        <!-- Contenedor principal -->
+        <div class="main-content">
+            <!-- Corazón animado principal -->
+            <div class="heart-container">
+                <div class="heart-pulse">
+                    <svg class="heart-svg" viewBox="0 0 32 29.6">
+                        <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                        c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Texto animado -->
+            <h1 class="love-text">
+                <span class="word">TE</span>
+                <span class="heart-icon">❤️</span>
+                <span class="word">AMO</span>
+            </h1>
+
+            <!-- Subtítulo romántico -->
+            <p class="subtitle">Feliz San Valentín</p>
+<p class="personal-message">Para: Mi Caracolito ❤️</p>
+            <!-- Botón interactivo -->
+            <button class="love-button" onclick="showLove()">
+                Click aquí 💕
+            </button>
+
+            <!-- Mensaje oculto -->
+            <div class="hidden-message" id="hiddenMessage">
+                <p>Me seguire enamorando de ti todos los dias, por que no puedo evitar sonreir cuando pienso en ti.
+                    Y al mirarte confirmo que eres todo lo que quiero en mi vida.
+                </p>
+                <div class="emoji-rain">💖</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

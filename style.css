@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff6b9d, #ff3d71, #ff477e);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+.valentine-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Corazones de fondo animados */
+.hearts-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(45deg);
+    animation: float 6s infinite ease-in-out;
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart:before {
+    left: -10px;
+    top: 0;
+}
+
+.heart:after {
+    top: -10px;
+    left: 0;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 5s; }
+.heart:nth-child(2) { left: 20%; animation-delay: 1s; animation-duration: 4s; }
+.heart:nth-child(3) { left: 30%; animation-delay: 2s; animation-duration: 6s; }
+.heart:nth-child(4) { left: 40%; animation-delay: 0.5s; animation-duration: 5.5s; }
+.heart:nth-child(5) { left: 50%; animation-delay: 1.5s; animation-duration: 4.5s; }
+.heart:nth-child(6) { left: 60%; animation-delay: 2.5s; animation-duration: 5s; }
+.heart:nth-child(7) { left: 70%; animation-delay: 3s; animation-duration: 6s; }
+.heart:nth-child(8) { left: 80%; animation-delay: 0.8s; animation-duration: 4.8s; }
+.heart:nth-child(9) { left: 90%; animation-delay: 1.8s; animation-duration: 5.3s; }
+.heart:nth-child(10) { left: 95%; animation-delay: 2.8s; animation-duration: 5.8s; }
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Contenido principal */
+.main-content {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+/* Corazón SVG principal */
+.heart-container {
+    margin-bottom: 30px;
+}
+
+.heart-pulse {
+    display: inline-block;
+    animation: pulse 1.5s ease infinite;
+}
+
+.heart-svg {
+    width: 150px;
+    height: 150px;
+    fill: #fff;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Texto principal */
+.love-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 5rem;
+    color: #fff;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.word {
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+.word:nth-child(1) { animation-delay: 0s; }
+.word:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.heart-icon {
+    animation: heartBeat 1s infinite;
+    display: inline-block;
+    font-size: 4rem;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.2); }
+}
+
+/* Subtítulo */
+.subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 20px 0;
+    animation: fadeInOut 3s ease infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Botón interactivo */
+.love-button {
+    margin-top: 30px;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Dancing Script', cursive;
+    background: #fff;
+    color: #ff477e;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.love-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.love-button:active {
+    transform: scale(0.95);
+}
+
+/* Mensaje oculto */
+.hidden-message {
+    margin-top: 30px;
+    opacity: 0;
+    transition: opacity 1s ease;
+    position: relative;
+}
+
+.hidden-message.show {
+    opacity: 1;
+}
+
+.hidden-message p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.emoji-rain {
+    position: absolute;
+    font-size: 2rem;
+    animation: rain 2s linear infinite;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@keyframes rain {
+    0% {
+        top: -50px;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        top: 100px;
+        opacity: 0;
+    }
+}
+
+/* Efecto de partículas brillantes */
+@keyframes sparkle {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.main-content::before,
+.main-content::after {
+    content: '✨';
+    position: absolute;
+    font-size: 2rem;
+    animation: sparkle 3s ease infinite;
+}
+
+.main-content::before {
+    top: -30px;
+    left: -30px;
+    animation-delay: 0s;
+}
+
+.main-content::after {
+    bottom: -30px;
+    right: -30px;
+    animation-delay: 1.5s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .love-text {
+        font-size: 3rem;
+    }
+    
+    .heart-svg {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .subtitle {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .love-text {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .heart-icon {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.5rem;
+    }
+}
